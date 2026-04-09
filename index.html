@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureAware — Stay Secure. Stay Aware.</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts: Share Tech Mono + DM Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">SA</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Initializing SecureAware...</p>
+    </div>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <span class="brand-bracket">[</span>
+      <span class="brand-name">SecureAware</span>
+      <span class="brand-bracket">]</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#threats">Threats</a></li>
+      <li><a href="#tips">Tips</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#resources">Resources</a></li>
+    </ul>
+    <button class="nav-cta" onclick="smoothScroll('#quiz')">Take Quiz</button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#threats" onclick="closeMobileNav()">Threats</a></li>
+      <li><a href="#tips" onclick="closeMobileNav()">Tips</a></li>
+      <li><a href="#quiz" onclick="closeMobileNav()">Quiz</a></li>
+      <li><a href="#resources" onclick="closeMobileNav()">Resources</a></li>
+    </ul>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero">
+    <!-- Animated canvas background -->
+    <canvas id="heroCanvas"></canvas>
+
+    <!-- Glitch grid overlay -->
+    <div class="hero-grid-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot"></span>
+        CYBER THREAT ALERT LEVEL: <strong>HIGH</strong>
+      </div>
+      <h1 class="hero-title reveal-up">
+        Stay <span class="neon-green">Secure.</span><br />
+        Stay <span class="neon-blue">Aware.</span>
+      </h1>
+      <p class="hero-subtitle reveal-up">
+        Cyberattacks happen every <strong>39 seconds</strong>. Equip yourself with the knowledge
+        to recognize threats, protect your data, and defend your digital life.
+      </p>
+      <div class="hero-actions reveal-up">
+        <button class="btn-primary" onclick="smoothScroll('#quiz')">
+          <i class="fa fa-shield-halved"></i> Take the Quiz
+        </button>
+        <button class="btn-ghost" onclick="smoothScroll('#threats')">
+          <i class="fa fa-eye"></i> Explore Threats
+        </button>
+      </div>
+      <div class="hero-stats reveal-up">
+        <div class="stat">
+          <span class="stat-num" data-target="4100">0</span><span>+</span>
+          <span class="stat-label">Breaches/Day</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="95">0</span><span>%</span>
+          <span class="stat-label">Human Error</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="6">0</span><span>T+</span>
+          <span class="stat-label">Annual Cost ($)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== THREATS SECTION ===== -->
+  <section id="threats">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// THREAT LANDSCAPE</span>
+        <h2>Know Your <span class="neon-blue">Enemy</span></h2>
+        <p>Understanding common attack vectors is your first line of defense.</p>
+      </div>
+
+      <div class="threats-grid">
+
+        <!-- Phishing -->
+        <div class="threat-card reveal-left" data-threat="phishing">
+          <div class="threat-card-inner">
+            <div class="threat-front">
+              <div class="threat-icon-wrap phishing">
+                <i class="fa fa-fish"></i>
+              </div>
+              <h3>Phishing</h3>
+              <p>Deceptive messages designed to steal credentials or deploy malware.</p>
+              <div class="threat-severity">
+                <span>Severity:</span>
+                <div class="severity-bar"><div class="severity-fill" style="width:90%"></div></div>
+                <span class="severity-label critical">Critical</span>
+              </div>
+              <span class="hover-hint">Hover to learn more →</span>
+            </div>
+            <div class="threat-back phishing-bg">
+              <h3><i class="fa fa-fish"></i> Phishing</h3>
+              <ul>
+                <li><i class="fa fa-chevron-right"></i> Fake login pages mimicking real sites</li>
+                <li><i class="fa fa-chevron-right"></i> Urgent language to bypass rational thinking</li>
+                <li><i class="fa fa-chevron-right"></i> Spoofed sender email addresses</li>
+                <li><i class="fa fa-chevron-right"></i> Malicious attachments or links</li>
+              </ul>
+              <div class="threat-tip">
+                <i class="fa fa-lightbulb"></i> Always verify sender identity before clicking links.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Malware -->
+        <div class="threat-card reveal-up" data-threat="malware">
+          <div class="threat-card-inner">
+            <div class="threat-front">
+              <div class="threat-icon-wrap malware">
+                <i class="fa fa-bug"></i>
+              </div>
+              <h3>Malware</h3>
+              <p>Malicious software engineered to damage, disrupt, or gain unauthorized access.</p>
+              <div class="threat-severity">
+                <span>Severity:</span>
+                <div class="severity-bar"><div class="severity-fill" style="width:85%"></div></div>
+                <span class="severity-label critical">Critical</span>
+              </div>
+              <span class="hover-hint">Hover to learn more →</span>
+            </div>
+            <div class="threat-back malware-bg">
+              <h3><i class="fa fa-bug"></i> Malware</h3>
+              <ul>
+                <li><i class="fa fa-chevron-right"></i> Trojans disguised as legitimate software</li>
+                <li><i class="fa fa-chevron-right"></i> Keyloggers recording your keystrokes</li>
+                <li><i class="fa fa-chevron-right"></i> Spyware silently monitoring activity</li>
+                <li><i class="fa fa-chevron-right"></i> Worms that self-replicate across networks</li>
+              </ul>
+              <div class="threat-tip">
+                <i class="fa fa-lightbulb"></i> Keep software updated and use reputable antivirus.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ransomware -->
+        <div class="threat-card reveal-up" data-threat="ransomware">
+          <div class="threat-card-inner">
+            <div class="threat-front">
+              <div class="threat-icon-wrap ransomware">
+                <i class="fa fa-lock"></i>
+              </div>
+              <h3>Ransomware</h3>
+              <p>Encrypts your files and demands payment for the decryption key.</p>
+              <div class="threat-severity">
+                <span>Severity:</span>
+                <div class="severity-bar"><div class="severity-fill" style="width:98%"></div></div>
+                <span class="severity-label extreme">Extreme</span>
+              </div>
+              <span class="hover-hint">Hover to learn more →</span>
+            </div>
+            <div class="threat-back ransomware-bg">
+              <h3><i class="fa fa-lock"></i> Ransomware</h3>
+              <ul>
+                <li><i class="fa fa-chevron-right"></i> Encrypts critical files instantly</li>
+                <li><i class="fa fa-chevron-right"></i> Demands cryptocurrency payments</li>
+                <li><i class="fa fa-chevron-right"></i> Can spread across entire networks</li>
+                <li><i class="fa fa-chevron-right"></i> No guarantee files restored after payment</li>
+              </ul>
+              <div class="threat-tip">
+                <i class="fa fa-lightbulb"></i> Regular offline backups are your best defense.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Engineering -->
+        <div class="threat-card reveal-right" data-threat="social">
+          <div class="threat-card-inner">
+            <div class="threat-front">
+              <div class="threat-icon-wrap social">
+                <i class="fa fa-user-secret"></i>
+              </div>
+              <h3>Social Engineering</h3>
+              <p>Psychological manipulation to trick individuals into revealing confidential info.</p>
+              <div class="threat-severity">
+                <span>Severity:</span>
+                <div class="severity-bar"><div class="severity-fill" style="width:75%"></div></div>
+                <span class="severity-label high">High</span>
+              </div>
+              <span class="hover-hint">Hover to learn more →</span>
+            </div>
+            <div class="threat-back social-bg">
+              <h3><i class="fa fa-user-secret"></i> Social Engineering</h3>
+              <ul>
+                <li><i class="fa fa-chevron-right"></i> Pretexting — fabricated scenarios</li>
+                <li><i class="fa fa-chevron-right"></i> Baiting with infected USB drives</li>
+                <li><i class="fa fa-chevron-right"></i> Vishing — voice phishing calls</li>
+                <li><i class="fa fa-chevron-right"></i> Impersonating IT support staff</li>
+              </ul>
+              <div class="threat-tip">
+                <i class="fa fa-lightbulb"></i> Verify all requests for sensitive info via official channels.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIPS SECTION ===== -->
+  <section id="tips">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// DEFENSE PROTOCOL</span>
+        <h2>Cybersecurity <span class="neon-green">Best Practices</span></h2>
+        <p>Click each tip to unlock the full guidance.</p>
+      </div>
+
+      <div class="tips-grid" id="tipsGrid">
+        <!-- Tips are injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ SECTION ===== -->
+  <section id="quiz">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// INTERACTIVE ASSESSMENT</span>
+        <h2>Phishing <span class="neon-blue">Detection</span> Quiz</h2>
+        <p>Analyze these emails. Can you spot the phish?</p>
+      </div>
+
+      <!-- Quiz Start Screen -->
+      <div class="quiz-wrapper" id="quizStart">
+        <div class="quiz-intro reveal-up">
+          <div class="quiz-intro-icon"><i class="fa fa-envelope-open-text"></i></div>
+          <h3>Test Your Phishing Radar</h3>
+          <p>You'll be shown <strong>5 email scenarios</strong>. Judge each one as Safe or Phishing. Your score reveals how well you'd survive a real attack.</p>
+          <div class="quiz-stakes">
+            <div class="stake"><i class="fa fa-star"></i> 5/5 — Cybersecurity Expert</div>
+            <div class="stake"><i class="fa fa-star-half-stroke"></i> 3–4/5 — Aware but Vulnerable</div>
+            <div class="stake"><i class="fa fa-circle"></i> 0–2/5 — High Risk</div>
+          </div>
+          <button class="btn-primary" id="startQuizBtn">
+            <i class="fa fa-play"></i> Start Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Active Screen -->
+      <div class="quiz-wrapper hidden" id="quizActive">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="quiz-meta">
+          <span id="quizQuestionNum">Question 1 / 5</span>
+          <span id="quizScore">Score: 0</span>
+        </div>
+
+        <!-- Email Mockup -->
+        <div class="email-mockup" id="emailMockup">
+          <div class="email-header">
+            <div class="email-header-row">
+              <span class="email-field-label">FROM:</span>
+              <span class="email-from" id="emailFrom"></span>
+            </div>
+            <div class="email-header-row">
+              <span class="email-field-label">SUBJECT:</span>
+              <span class="email-subject" id="emailSubject"></span>
+            </div>
+            <div class="email-header-row">
+              <span class="email-field-label">TO:</span>
+              <span>you@yourcompany.com</span>
+            </div>
+          </div>
+          <div class="email-body" id="emailBody"></div>
+          <div class="email-link-preview" id="emailLink"></div>
+        </div>
+
+        <div class="quiz-choices">
+          <button class="choice-btn safe" id="safeBtn">
+            <i class="fa fa-shield-check"></i> Safe Email
+          </button>
+          <button class="choice-btn phish" id="phishBtn">
+            <i class="fa fa-triangle-exclamation"></i> Phishing!
+          </button>
+        </div>
+
+        <div class="quiz-feedback hidden" id="quizFeedback">
+          <div class="feedback-icon" id="feedbackIcon"></div>
+          <div class="feedback-text" id="feedbackText"></div>
+          <button class="btn-ghost" id="nextBtn">Next Question <i class="fa fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Quiz Results Screen -->
+      <div class="quiz-wrapper hidden" id="quizResults">
+        <div class="results-content reveal-up">
+          <div class="results-score-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" class="ring-bg"/>
+              <circle cx="60" cy="60" r="54" class="ring-fill" id="scoreRing"/>
+            </svg>
+            <div class="results-score-text">
+              <span id="finalScore">0</span>
+              <span class="score-denom">/5</span>
+            </div>
+          </div>
+          <h3 id="resultsTitle"></h3>
+          <p id="resultsMessage"></p>
+          <div class="results-actions">
+            <button class="btn-primary" id="retakeBtn">
+              <i class="fa fa-rotate"></i> Retake Quiz
+            </button>
+            <button class="btn-ghost" onclick="smoothScroll('#tips')">
+              <i class="fa fa-book"></i> Review Tips
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== RESOURCES SECTION ===== -->
+  <section id="resources">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// RESOURCE HUB</span>
+        <h2>Expand Your <span class="neon-green">Knowledge</span></h2>
+        <p>Trusted resources to deepen your cybersecurity expertise.</p>
+      </div>
+
+      <div class="resources-grid">
+
+        <a class="resource-card reveal-up" href="https://www.cisa.gov/topics/cybersecurity-best-practices" target="_blank" rel="noopener">
+          <div class="resource-icon gov"><i class="fa fa-building-columns"></i></div>
+          <div class="resource-body">
+            <span class="resource-tag">Government</span>
+            <h4>CISA Best Practices</h4>
+            <p>Official U.S. cybersecurity guidelines and alerts from the Cybersecurity & Infrastructure Security Agency.</p>
+          </div>
+          <i class="fa fa-arrow-up-right-from-square resource-arrow"></i>
+        </a>
+
+        <a class="resource-card reveal-up" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">
+          <div class="resource-icon tool"><i class="fa fa-magnifying-glass"></i></div>
+          <div class="resource-body">
+            <span class="resource-tag">Tool</span>
+            <h4>Have I Been Pwned?</h4>
+            <p>Check if your email or phone number has been exposed in a known data breach.</p>
+          </div>
+          <i class="fa fa-arrow-up-right-from-square resource-arrow"></i>
+        </a>
+
+        <a class="resource-card reveal-up" href="https://www.sans.org/security-awareness-training/" target="_blank" rel="noopener">
+          <div class="resource-icon training"><i class="fa fa-graduation-cap"></i></div>
+          <div class="resource-body">
+            <span class="resource-tag">Training</span>
+            <h4>SANS Security Awareness</h4>
+            <p>Industry-leading cybersecurity awareness training trusted by thousands of organizations.</p>
+          </div>
+          <i class="fa fa-arrow-up-right-from-square resource-arrow"></i>
+        </a>
+
+        <a class="resource-card reveal-up" href="https://www.krebs on security.com" target="_blank" rel="noopener">
+          <div class="resource-icon news"><i class="fa fa-newspaper"></i></div>
+          <div class="resource-body">
+            <span class="resource-tag">News</span>
+            <h4>Krebs on Security</h4>
+            <p>In-depth reporting on cybercrime and computer security by journalist Brian Krebs.</p>
+          </div>
+          <i class="fa fa-arrow-up-right-from-square resource-arrow"></i>
+        </a>
+
+        <a class="resource-card reveal-up" href="https://bitwarden.com/" target="_blank" rel="noopener">
+          <div class="resource-icon tool"><i class="fa fa-key"></i></div>
+          <div class="resource-body">
+            <span class="resource-tag">Tool</span>
+            <h4>Bitwarden Password Manager</h4>
+            <p>Free, open-source password manager to help you create and store strong, unique passwords.</p>
+          </div>
+          <i class="fa fa-arrow-up-right-from-square resource-arrow"></i>
+        </a>
+
+        <a class="resource-card reveal-up" href="https://www.coursera.org/specializations/google-cybersecurity" target="_blank" rel="noopener">
+          <div class="resource-icon training"><i class="fa fa-certificate"></i></div>
+          <div class="resource-body">
+            <span class="resource-tag">Course</span>
+            <h4>Google Cybersecurity Certificate</h4>
+            <p>A professional certificate program covering foundational cybersecurity concepts and skills.</p>
+          </div>
+          <i class="fa fa-arrow-up-right-from-square resource-arrow"></i>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="brand-bracket">[</span>
+            <span class="brand-name">SecureAware</span>
+            <span class="brand-bracket">]</span>
+          </div>
+          <p>Empowering individuals and organizations through cybersecurity education. Knowledge is the strongest firewall.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#threats">Threat Overview</a></li>
+            <li><a href="#tips">Security Tips</a></li>
+            <li><a href="#quiz">Phishing Quiz</a></li>
+            <li><a href="#resources">Resources</a></li>
+          </ul>
+        </div>
+        <div class="footer-social-col">
+          <h5>Stay Connected</h5>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub" class="social-link"><i class="fa-brands fa-github"></i></a>
+            <a href="#" aria-label="YouTube" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 SecureAware. All rights reserved.</p>
+        <p class="footer-msg">
+          <i class="fa fa-shield-halved"></i>
+          Every click is a choice. Choose security.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
